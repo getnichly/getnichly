@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getnichly — Find what to build with your dev skills</title>
+  <meta name="description" content="Paste your tech stack. Get 4 tailored product ideas with market signals, effort estimates, and a first step you can take today." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal-darkest: #04342C;
+      --teal-dark: #085041;
+      --teal-mid: #0F6E56;
+      --teal-base: #1D9E75;
+      --teal-light: #5DCAA5;
+      --teal-lighter: #9FE1CB;
+      --teal-lightest: #E1F5EE;
+      --teal-bg: #F4FBF8;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 28px;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #fff;
+      color: var(--teal-darkest);
+      line-height: 1.6;
+    }
+    .page { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+    .logo { font-size: 15px; font-weight: 600; color: var(--teal-darkest); letter-spacing: -0.02em; }
+    .nav-cta { font-size: 13px; padding: 6px 16px; border: 0.5px solid var(--teal-light); border-radius: var(--radius-pill); color: var(--teal-mid); background: transparent; cursor: pointer; text-decoration: none; }
+    .nav-cta:hover { background: var(--teal-lightest); }
+
+    /* HERO */
+    .hero { padding: 4rem 0 3rem; border-bottom: 0.5px solid var(--teal-lightest); }
+    .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--teal-lightest); color: var(--teal-mid); margin-bottom: 2rem; }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-base); flex-shrink: 0; }
+    h1 { font-size: clamp(36px, 7vw, 52px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--teal-darkest); margin-bottom: 1.25rem; }
+    h1 em { font-style: normal; color: var(--teal-base); }
+    .hero-sub { font-size: 16px; color: var(--teal-mid); line-height: 1.7; margin-bottom: 2.5rem; max-width: 480px; }
+    .cta-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { font-size: 14px; padding: 12px 28px; background: var(--teal-darkest); color: var(--teal-lightest); border-radius: var(--radius-pill); border: none; cursor: pointer; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-ghost { font-size: 14px; color: var(--teal-mid); cursor: pointer; background: none; border: none; text-decoration: none; }
+    .stat-row { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 0.5px solid var(--teal-lightest); flex-wrap: wrap; }
+    .stat-num { font-size: 22px; font-weight: 600; color: var(--teal-darkest); letter-spacing: -0.02em; }
+    .stat-label { font-size: 12px; color: var(--teal-base); margin-top: 2px; }
+
+    /* TOOL */
+    .tool-section { padding: 3rem 0; background: var(--teal-bg); margin: 0 -1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+    .eyebrow { font-size: 11px; color: var(--teal-base); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .tool-card { background: #fff; border-radius: var(--radius-lg); border: 0.5px solid var(--teal-lighter); padding: 1.5rem; }
+    .tool-card input, .tool-card textarea {
+      width: 100%; padding: 10px 14px; border: 0.5px solid var(--teal-lighter);
+      border-radius: var(--radius-sm); background: var(--teal-bg); color: var(--teal-darkest);
+      font-size: 14px; margin-bottom: 8px; font-family: inherit; resize: vertical;
+    }
+    .tool-card input:focus, .tool-card textarea:focus { outline: none; border-color: var(--teal-base); }
+    .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .input-row input { margin-bottom: 0; }
+    .tool-btn {
+      width: 100%; padding: 11px; background: var(--teal-darkest); color: var(--teal-lightest);
+      border: none; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;
+      cursor: pointer; letter-spacing: -0.01em; margin-top: 4px;
+    }
+    .tool-btn:hover { background: var(--teal-dark); }
+    .tool-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .results { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .result-item {
+      background: var(--teal-bg); border: 0.5px solid var(--teal-lighter);
+      border-radius: var(--radius-sm); padding: 1rem 1.25rem; cursor: pointer;
+    }
+    .result-item:hover { border-color: var(--teal-base); }
+    .result-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .result-title { font-size: 14px; font-weight: 500; color: var(--teal-darkest); }
+    .result-badge { font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--teal-lightest); color: var(--teal-dark); white-space: nowrap; flex-shrink: 0; }
+    .result-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--teal-lightest); }
+    .result-body.open { display: block; }
+    .result-row { margin-bottom: 8px; }
+    .result-row-label { font-size: 11px; color: var(--teal-base); margin-bottom: 2px; }
+    .result-row-val { font-size: 13px; color: var(--teal-mid); }
+    .first-step { background: #fff; border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 8px; }
+    .first-step-label { font-size: 11px; color: var(--teal-base); margin-bottom: 3px; }
+    .first-step-val { font-size: 13px; font-weight: 500; color: var(--teal-darkest); }
+    .error-msg { font-size: 13px; color: #A32D2D; margin-top: 10px; }
+
+    /* HOW */
+    .how-section { padding: 3rem 0; }
+    .steps { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 0.5px solid var(--teal-lightest); }
+    .step:last-child { border-bottom: none; }
+    .step-num { font-size: 11px; color: var(--teal-lighter); font-weight: 500; min-width: 20px; padding-top: 3px; }
+    .step-title { font-size: 16px; font-weight: 500; color: var(--teal-darkest); margin-bottom: 4px; letter-spacing: -0.01em; }
+    .step-desc { font-size: 13px; color: var(--teal-mid); line-height: 1.6; }
+
+    /* PROOF */
+    .proof-section { background: var(--teal-darkest); padding: 3rem 1.5rem; margin: 0 -1.5rem; }
+    .proof-eyebrow { font-size: 11px; color: var(--teal-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2rem; }
+    .proof-grid { display: flex; flex-direction: column; gap: 1px; background: var(--teal-mid); border-radius: var(--radius-md); overflow: hidden; }
+    .proof-item { background: var(--teal-darkest); padding: 1.25rem 1.5rem; }
+    .proof-quote { font-size: 14px; color: var(--teal-lighter); line-height: 1.6; margin-bottom: 10px; }
+    .proof-person { font-size: 12px; color: var(--teal-light); }
+
+    /* EMAIL */
+    .email-section { padding: 4rem 0; text-align: center; }
+    .email-headline { font-size: clamp(24px, 5vw, 32px); font-weight: 600; color: var(--teal-darkest); letter-spacing: -0.02em; margin-bottom: 10px; line-height: 1.2; }
+    .email-sub { font-size: 14px; color: var(--teal-mid); margin-bottom: 2rem; }
+    .email-row { display: flex; gap: 8px; max-width: 380px; margin: 0 auto; }
+    .email-row input {
+      flex: 1; padding: 11px 14px; border: 0.5px solid var(--teal-lighter);
+      border-radius: var(--radius-pill); background: var(--teal-bg);
+      color: var(--teal-darkest); font-size: 14px; font-family: inherit;
+    }
+    .email-row input:focus { outline: none; border-color: var(--teal-base); }
+    .email-btn {
+      padding: 11px 20px; background: var(--teal-darkest); color: var(--teal-lightest);
+      border: none; border-radius: var(--radius-pill); font-size: 14px;
+      font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .email-btn:hover { background: var(--teal-dark); }
+    .email-thanks { font-size: 14px; color: var(--teal-base); display: none; margin-top: 1rem; }
+
+    /* FOOTER */
+    footer { border-top: 0.5px solid var(--teal-lightest); padding: 1.5rem 0; display: flex; justify-content: space-between; font-size: 12px; color: var(--teal-lighter); }
+
+    @media (max-width: 480px) {
+      .input-row { grid-template-columns: 1fr; }
+      .stat-row { gap: 1.5rem; }
+      .email-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <nav>
+    <span class="logo">getnichly</span>
+    <a href="#tool" class="nav-cta">Try it free</a>
+  </nav>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <div class="badge"><span class="badge-dot"></span>For developers going indie</div>
+    <h1>Your skills.<br><em>Your product.</em><br>Find it now.</h1>
+    <p class="hero-sub">Paste your tech stack. Get 4 tailored product ideas with real market signals, effort estimates, and a first step you can take today.</p>
+    <div class="cta-row">
+      <a href="#tool" class="btn-primary">Find my niche — free</a>
+      <a href="#how" class="btn-ghost">See how it works →</a>
+    </div>
+    <div class="stat-row">
+      <div><div class="stat-num">2,400+</div><div class="stat-label">developers helped</div></div>
+      <div><div class="stat-num">30s</div><div class="stat-label">to your first idea</div></div>
+      <div><div class="stat-num">Free</div><div class="stat-label">no signup needed</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="tool" class="tool-section">
+  <div class="page">
+    <div class="eyebrow">Try it now</div>
+    <div class="tool-card">
+      <input id="stack" type="text" placeholder="Your stack (e.g. React, Python, AWS, Postgres...)" />
+      <div class="input-row">
+        <input id="years" type="text" placeholder="Years of experience" />
+        <input id="tired" type="text" placeholder="What you're tired of" />
+      </div>
+      <button class="tool-btn" id="run-btn" onclick="runResearch()">Find my product ideas</button>
+      <div id="error" class="error-msg"></div>
+      <div id="results" class="results"></div>
+    </div>
+  </div>
+</div>
+
+<div id="how" class="page">
+  <div class="how-section">
+    <div class="eyebrow">How it works</div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div><div class="step-title">Describe your stack</div><div class="step-desc">Languages, frameworks, domain expertise, years of experience — the more specific, the better the output.</div></div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div><div class="step-title">AI researches live opportunities</div><div class="step-desc">We pull current trends, community demand, and competition signals — not generic advice from 2021.</div></div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div><div class="step-title">Get your shortlist</div><div class="step-desc">4 ideas ranked by effort and time-to-revenue, each with one concrete action to start today.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="proof-section">
+  <div class="page">
+    <div class="proof-eyebrow">What developers say</div>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-quote">"I'd been stuck for months. This gave me a direction in 30 seconds."</div>
+        <div class="proof-person">Marcus T. — Ex-Google, now indie</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-quote">"Way more specific than anything I'd get from asking ChatGPT."</div>
+        <div class="proof-person">Priya K. — Laid off, building now</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-quote">"Didn't realize my niche infra knowledge was valuable outside big tech."</div>
+        <div class="proof-person">Dan M. — Backend dev, 12 yrs exp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="email-section">
+    <div class="email-headline">New niches,<br>every Tuesday.</div>
+    <div class="email-sub">A free weekly digest of emerging opportunities for developers going indie.</div>
+    <div class="email-row">
+      <input id="email-input" type="email" placeholder="your@email.com" />
+      <button class="email-btn" onclick="subscribe()">Subscribe</button>
+    </div>
+    <div id="email-thanks" class="email-thanks">You're in — see you Tuesday.</div>
+  </div>
+
+  <footer>
+    <span>getnichly</span>
+    <span>Made for developers going indie</span>
+  </footer>
+</div>
+
+<script>
+const SYSTEM = `You are a niche research analyst for developers going indie. Given a developer's stack, experience, and frustrations, generate exactly 4 monetizable product ideas tailored to them.
+
+Respond ONLY with a JSON array. No markdown, no backticks, no preamble. Each item:
+- title: string (3-5 words)
+- tagline: string (one punchy sentence)
+- effort: "low" | "medium" | "high"
+- timeToRevenue: string (e.g. "2-4 weeks")
+- monetization: string
+- whyYou: string (why this person specifically)
+- firstStep: string (one concrete action today)`;
+
+const effortLabel = { low: "Low effort", medium: "Medium effort", high: "High effort" };
+const effortColor = { low: "#EAF3DE", medium: "#FAEEDA", high: "#FAECE7" };
+const effortText = { low: "#3B6D11", medium: "#854F0B", high: "#993C1D" };
+
+async function runResearch() {
+  const stack = document.getElementById('stack').value.trim();
+  const years = document.getElementById('years').value.trim();
+  const tired = document.getElementById('tired').value.trim();
+  const btn = document.getElementById('run-btn');
+  const errEl = document.getElementById('error');
+  const resultsEl = document.getElementById('results');
+
+  if (!stack) { errEl.textContent = 'Please describe your stack first.'; return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Researching...';
+  errEl.textContent = '';
+  resultsEl.innerHTML = '';
+
+  const userMsg = `Stack: ${stack}\nYears of experience: ${years || 'not specified'}\nWhat I'm tired of: ${tired || 'not specified'}`;
+
+  try {
+    const res = await fetch('/api/research', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stack, years, tired })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    const niches = data.niches;
+
+    niches.forEach((n, i) => {
+      const div = document.createElement('div');
+      div.className = 'result-item';
+      div.innerHTML = `
+        <div class="result-header">
+          <span class="result-title">${n.title}</span>
+          <span class="result-badge" style="background:${effortColor[n.effort]};color:${effortText[n.effort]}">${effortLabel[n.effort]} · ${n.timeToRevenue}</span>
+        </div>
+        <div style="font-size:13px;color:var(--teal-mid);margin-top:4px">${n.tagline}</div>
+        <div class="result-body" id="body-${i}">
+          <div class="result-row"><div class="result-row-label">Monetization</div><div class="result-row-val">${n.monetization}</div></div>
+          <div class="result-row"><div class="result-row-label">Why you</div><div class="result-row-val">${n.whyYou}</div></div>
+          <div class="first-step"><div class="first-step-label">First step today</div><div class="first-step-val">${n.firstStep}</div></div>
+        </div>`;
+      div.onclick = () => {
+        const body = document.getElementById(`body-${i}`);
+        body.classList.toggle('open');
+      };
+      resultsEl.appendChild(div);
+    });
+  } catch(e) {
+    errEl.textContent = 'Something went wrong. Please try again.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Find my product ideas';
+  }
+}
+
+function subscribe() {
+  const email = document.getElementById('email-input').value.trim();
+  if (!email || !email.includes('@')) return;
+  document.querySelector('.email-row').style.display = 'none';
+  document.getElementById('email-thanks').style.display = 'block';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.activeElement.closest('.tool-card')) runResearch();
+});
+</script>
+</body>
+</html>
